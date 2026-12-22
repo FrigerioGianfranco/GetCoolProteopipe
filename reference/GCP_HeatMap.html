@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">GetCoolProteopipe</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.6</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.6.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -58,7 +58,9 @@
 <span>  three_heat_colors <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"red"</span>, <span class="st">"white"</span>, <span class="st">"blue"</span><span class="op">)</span>,</span>
 <span>  set_heat_colors_limits <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  heat_colors_limits <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  col_pal_list <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/options.html" class="external-link">getOption</a></span><span class="op">(</span><span class="st">"GetCoolProteopipe.col_pal"</span><span class="op">)</span></span>
+<span>  col_pal_list <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/options.html" class="external-link">getOption</a></span><span class="op">(</span><span class="st">"GetCoolProteopipe.col_pal"</span><span class="op">)</span>,</span>
+<span>  export_hm <span class="op">=</span> <span class="cn">FALSE</span>,</span>
+<span>  exported_hm_filename <span class="op">=</span> <span class="st">"hm.txt"</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -132,6 +134,14 @@
 
 <dt id="arg-col-pal-list">col_pal_list<a class="anchor" aria-label="anchor" href="#arg-col-pal-list"></a></dt>
 <dd><p>NULL, a character vector, or a list of character vector. If a list, elements should be named as name_column_groups and name_column_groups_protein; each element has to be a character vector containing colors. Those colors will be used for the rectangles of the group classifications. For each element, if NULL, colors will be taken from the pals package (see the function build_long_vector_of_colors).</p></dd>
+
+
+<dt id="arg-export-hm">export_hm<a class="anchor" aria-label="anchor" href="#arg-export-hm"></a></dt>
+<dd><p>logical. If TRUE, it exports the internal hm dataframe used to build the HeatMap.</p></dd>
+
+
+<dt id="arg-exported-hm-filename">exported_hm_filename<a class="anchor" aria-label="anchor" href="#arg-exported-hm-filename"></a></dt>
+<dd><p>character of length 1. If export_hm is TRUE, provide here the name of the file to create.</p></dd>
 
 </dl></div>
     <div class="section level2">

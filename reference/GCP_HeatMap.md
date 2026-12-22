@@ -22,7 +22,9 @@ GCP_HeatMap(
   three_heat_colors = c("red", "white", "blue"),
   set_heat_colors_limits = FALSE,
   heat_colors_limits = NULL,
-  col_pal_list = getOption("GetCoolProteopipe.col_pal")
+  col_pal_list = getOption("GetCoolProteopipe.col_pal"),
+  export_hm = FALSE,
+  exported_hm_filename = "hm.txt"
 )
 ```
 
@@ -124,6 +126,16 @@ GCP_HeatMap(
   containing colors. Those colors will be used for the rectangles of the
   group classifications. For each element, if NULL, colors will be taken
   from the pals package (see the function build_long_vector_of_colors).
+
+- export_hm:
+
+  logical. If TRUE, it exports the internal hm dataframe used to build
+  the HeatMap.
+
+- exported_hm_filename:
+
+  character of length 1. If export_hm is TRUE, provide here the name of
+  the file to create.
 
 ## Value
 
