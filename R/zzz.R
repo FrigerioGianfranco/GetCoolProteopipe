@@ -15,10 +15,8 @@
   if (any(toset)) {options(op_pkg[toset])}
   invisible()
 
-  library(tidyverse)
-  suppressPackageStartupMessages(
-    library(GetFeatistics, quietly = TRUE, warn.conflicts = FALSE)
-  )
+  suppressPackageStartupMessages(library(tidyverse, quietly = TRUE, warn.conflicts = FALSE))
+  suppressPackageStartupMessages(library(GetFeatistics, quietly = TRUE, warn.conflicts = FALSE))
 }
 
 

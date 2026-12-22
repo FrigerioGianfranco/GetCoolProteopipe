@@ -21,7 +21,9 @@ GCP_HeatMap(
   three_heat_colors = c("red", "white", "blue"),
   set_heat_colors_limits = FALSE,
   heat_colors_limits = NULL,
-  col_pal_list = getOption("GetCoolProteopipe.col_pal")
+  col_pal_list = getOption("GetCoolProteopipe.col_pal"),
+  export_hm = FALSE,
+  exported_hm_filename = "hm.txt"
 )
 }
 \arguments{
@@ -58,6 +60,10 @@ GCP_HeatMap(
 \item{heat_colors_limits}{NULL or a numeric of length 2. If set_heat_colors_limits is FALSE, you can specify here the limits for the color gradients of values of the heat map (if NULL, the maximum and the minimum values will be used).}
 
 \item{col_pal_list}{NULL, a character vector, or a list of character vector. If a list, elements should be named as name_column_groups and name_column_groups_protein; each element has to be a character vector containing colors. Those colors will be used for the rectangles of the group classifications. For each element, if NULL, colors will be taken from the pals package (see the function build_long_vector_of_colors).}
+
+\item{export_hm}{logical. If TRUE, it exports the internal hm dataframe used to build the HeatMap.}
+
+\item{exported_hm_filename}{character of length 1. If export_hm is TRUE, provide here the name of the file to create.}
 }
 \value{
 a ggplot object.

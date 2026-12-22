@@ -185,6 +185,10 @@ GCP_GO_barplot <- function(GO_list,
 
               this_barplot <- ggplot(data = this_GO_results_this_tont_minCount_maxDescr_arr, mapping = aes(x = reorder(Description, -seq_along(Description)), y = Count, fill = !!sym(barfill))) +
                 geom_col() +
+                scale_y_continuous(breaks = function(limits) {
+                  ticks <- pretty(limits, n = 5)
+                  ticks[ticks == round(ticks)]
+                }) +
                 coord_flip() +
                 scale_fill_gradient(low = "red",
                                     high = "blue",

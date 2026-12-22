@@ -19,6 +19,8 @@
 #' @param set_heat_colors_limits logical. If TRUE, the absolute of the minimum or the absolute of the maximum value (which is higher) will be set in positive as the upper limit and in negative as the lower limit for the color gradients of values of the heat map (this will also set the middle color exactly to zero).
 #' @param heat_colors_limits NULL or a numeric of length 2. If set_heat_colors_limits is FALSE, you can specify here the limits for the color gradients of values of the heat map (if NULL, the maximum and the minimum values will be used).
 #' @param col_pal_list NULL, a character vector, or a list of character vector. If a list, elements should be named as name_column_groups and name_column_groups_protein; each element has to be a character vector containing colors. Those colors will be used for the rectangles of the group classifications. For each element, if NULL, colors will be taken from the pals package (see the function build_long_vector_of_colors).
+#' @param export_hm logical. If TRUE, it exports the internal hm dataframe used to build the HeatMap.
+#' @param exported_hm_filename character of length 1. If export_hm is TRUE, provide here the name of the file to create.
 #'
 #' @return a ggplot object.
 #'
@@ -51,7 +53,8 @@ GCP_HeatMap <- function(GCPlist,
                         trnsp = TRUE, cluster_rows = TRUE, cluster_columns = TRUE,
                         name_rows = FALSE, name_columns = FALSE, rotate_name_columns = TRUE,
                         three_heat_colors = c("red", "white", "blue"), set_heat_colors_limits = FALSE, heat_colors_limits = NULL,
-                        col_pal_list = getOption("GetCoolProteopipe.col_pal")) {
+                        col_pal_list = getOption("GetCoolProteopipe.col_pal"),
+                        export_hm = FALSE, exported_hm_filename = "hm.txt") {
 
   checkGCPlist(GCPlist)
 
@@ -181,6 +184,21 @@ GCP_HeatMap <- function(GCPlist,
     }
   }
 
+  if (length(export_hm)!=1) {stop("export_hm must be exclusively TRUE or FALSE")}
+  if (!is.logical(export_hm)) {stop("export_hm must be exclusively TRUE or FALSE")}
+  if (is.na(export_hm)) {stop("export_hm must be exclusively TRUE or FALSE")}
+
+  if (export_hm) {
+    if (length(exported_hm_filename)!=1) {stop("exported_hm_filename must be a character of length 1")}
+    if (is.na(exported_hm_filename)) {stop("exported_hm_filename must not be a missing value")}
+    if (!is.character(exported_hm_filename)) {stop("exported_hm_filename must be a character")}
+    if (nchar(exported_hm_filename)<1) {stop("exported_hm_filename must not be empty")}
+    if (!(endsWith(tolower(exported_hm_filename), ".txt") | endsWith(tolower(exported_hm_filename), ".tsv") | endsWith(tolower(exported_hm_filename), ".csv"))) {
+      exported_hm_filename <- paste0(exported_hm_filename, ".txt")
+    }
+  }
+
+
 
   df_intensities <- GetFeatistics::transpose_feat_table(GCPlist$intensities, name_first_column = "thesearethesamplenamesused")
   used_protid <- GCPlist$intensities$protid
@@ -239,7 +257,9 @@ GCP_HeatMap <- function(GCPlist,
                                             three_heat_colors = three_heat_colors,
                                             set_heat_colors_limits = set_heat_colors_limits,
                                             heat_colors_limits = heat_colors_limits,
-                                            col_pal_list = col_pal_list)
+                                            col_pal_list = col_pal_list,
+                                            export_hm = export_hm,
+                                            exported_hm_filename = exported_hm_filename)
 
   return(the_heat_map)
 }
